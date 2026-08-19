@@ -35,13 +35,17 @@ STORE_DIR.mkdir(parents=True, exist_ok=True)
 
 EMBED_MODEL_DEFAULT = os.getenv("EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
-LLM_MODELS = {
-    "OpenAI": ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
-    "Groq": ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "openai/gpt-oss-20b", "groq/compound-mini"],
-    "Gemini": ["gemini-2.0-flash", "gemini-1.5-pro", "gemini-1.5-flash"],
-    "Ollama": ["llama3.2:latest", "llama3.1:latest", "mistral:latest", "qwen3.5:4b"],
-}
+LLM_PROVIDERS = ["OpenAI", "Groq", "Gemini", "Ollama"]
 PROVIDERS_NEEDING_KEY = {"OpenAI", "Groq", "Gemini"}  # Ollama runs locally, no key
+
+# Placeholder text shown in the "Model" field per provider, just to hint at
+# the expected format — the user types/pastes whatever model they want.
+MODEL_PLACEHOLDER = {
+    "OpenAI": "e.g. gpt-4o-mini",
+    "Groq": "e.g. llama-3.3-70b-versatile",
+    "Gemini": "e.g. gemini-2.0-flash",
+    "Ollama": "e.g. llama3.2:latest",
+}
 
 # Maps each provider to the .env variable that can pre-fill its API key.
 # Keys live only in .env (gitignored) — never hardcoded here.
@@ -177,6 +181,8 @@ def build_llm(
     temperature: float,
     ollama_base_url: str = "http://localhost:11434",
 ):
+    if not model_name:
+        raise ValueError(f"Please enter a model name for {provider}.")
     if provider in PROVIDERS_NEEDING_KEY and not api_key:
         raise ValueError(f"Please enter an API key for {provider}.")
 
@@ -250,8 +256,12 @@ with st.sidebar:
     )
 
     st.subheader("3. LLM provider")
-    provider = st.selectbox("Provider", list(LLM_MODELS.keys()))
-    model_name = st.selectbox("Model", LLM_MODELS[provider])
+    provider = st.selectbox("Provider", LLM_PROVIDERS)
+    model_name = st.text_input(
+        "Model",
+        placeholder=MODEL_PLACEHOLDER.get(provider, ""),
+        help="Type or paste the exact model name/ID your provider expects.",
+    )
 
     api_key = ""
     ollama_base_url = OLLAMA_BASE_URL_DEFAULT
