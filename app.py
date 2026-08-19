@@ -12,13 +12,8 @@ Run with:
 import os
 import hashlib
 import shutil
-import tempfile
 from pathlib import Path
 from dotenv import load_dotenv
-from langchain_ollama import ChatOllama
-from langchain_groq import ChatGroq
-from langchain_openai import ChatOpenAI
-from langchain_google_genai import ChatGoogleGenerativeAI
 
 import streamlit as st
 
@@ -42,7 +37,7 @@ EMBED_MODEL_DEFAULT = os.getenv("EMBED_MODEL", "sentence-transformers/all-MiniLM
 
 LLM_MODELS = {
     "OpenAI": ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
-    "Groq": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"],
+    "Groq": ["llama-3.1-8b-instant", "llama-3.3-70b-versatile", "openai/gpt-oss-20b", "groq/compound-mini"],
     "Gemini": ["gemini-2.0-flash", "gemini-1.5-pro", "gemini-1.5-flash"],
     "Ollama": ["llama3.2:latest", "llama3.1:latest", "mistral:latest", "qwen3.5:4b"],
 }

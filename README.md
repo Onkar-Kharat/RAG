@@ -2,6 +2,8 @@
 
 A Streamlit application for **Retrieval-Augmented Generation (RAG)** over PDF documents. Upload a PDF, build a searchable vector index, and ask questions in natural language — answered by the LLM provider of your choice, grounded in the document's actual content.
 
+🔗 **Live Demo:** [onkarkharat-rag.streamlit.app](https://onkarkharat-rag.streamlit.app/)
+
 <p align="left">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
@@ -218,6 +220,8 @@ Most configuration happens through the sidebar at runtime. API keys can either b
 ---
 
 ## Usage
+
+> 💡 Want to try it without installing anything? Use the live demo: **[onkarkharat-rag.streamlit.app](https://onkarkharat-rag.streamlit.app/)**
 
 1. **Start the app:**
 
