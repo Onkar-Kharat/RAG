@@ -1,0 +1,19 @@
+streamlit>=1.36
+langchain>=0.2
+langchain-core>=0.2
+langchain-community>=0.2
+langchain-text-splitters>=0.2
+langchain-experimental>=0.0.60
+langchain-huggingface>=0.0.3
+langchain-chroma>=0.1.2
+sentence-transformers>=3.0
+pypdf>=4.2
+faiss-cpu>=1.8
+python-dotenv>=1.0
+ 
+# LLM providers (install the ones you plan to use)
+langchain-openai>=0.1.7
+langchain-groq>=0.1.5
+langchain-google-genai>=1.0.6
+langchain-ollama>=0.1.8
+ 
